@@ -1,6 +1,6 @@
 # Learn Tracks
 
-Открытый учебный репозиторий: конспекты уже пройденных тем и сайт для повторения. Первая специальность — Data Science.
+Открытый учебный репозиторий: конспекты уже пройденных тем и сайт для повторения. Первая специальность - Data Science.
 
 Сайт (не корень `github.io`, а проектный путь): [https://danlikendy.github.io/learn-tracks/](https://danlikendy.github.io/learn-tracks/)
 
@@ -10,9 +10,9 @@
 
 ## Структура
 
-- `content/` — треки, темы, исходные txt, полный конспект, карточки
-- `app/` — GitHub Pages: конспект, закрепление теорией и практикой, прогресс, кабинет, тема, уведомления
-- `.cursor/rules/` — правила контента и обозначений
+- `content/` - треки, темы, исходные txt, полный конспект, карточки
+- `app/` - GitHub Pages: конспект, закрепление теорией и практикой, прогресс, кабинет, тема, уведомления
+- `.cursor/rules/` - правила контента и обозначений
 
 ## Локально
 
@@ -24,7 +24,7 @@ npm run dev
 
 Откройте `http://localhost:5173/learn-tracks/`.
 
-Сайт собирает Actions и публикует GitHub Pages. Адрес только `https://danlikendy.github.io/learn-tracks/` — `https://danlikendy.github.io/` это другой сайт и будет 404.
+Сайт собирает Actions и публикует GitHub Pages. Адрес только `https://danlikendy.github.io/learn-tracks/` - `https://danlikendy.github.io/` это другой сайт и будет 404.
 
 Если страница не открывается: Settings → Pages → Source **GitHub Actions**.
 

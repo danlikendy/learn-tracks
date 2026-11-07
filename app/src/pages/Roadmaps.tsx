@@ -52,7 +52,7 @@ const paths: {
     stages: [
       {
         topicId: 'numerical-methods',
-        why: 'Градиентный спуск, нейрон и бустинг — численный фундамент сетей.',
+        why: 'Градиентный спуск, нейрон и бустинг - численный фундамент сетей.',
       },
       {
         topicId: 'deep-learning',
@@ -108,7 +108,7 @@ const paths: {
   {
     id: 'series',
     title: 'Временные ряды',
-    lead: 'Ряд, сезонность, лаги и прогноз — классикой и сетями.',
+    lead: 'Ряд, сезонность, лаги и прогноз - классикой и сетями.',
     stages: [
       {
         topicId: 'time-series',
@@ -176,7 +176,7 @@ export function Roadmaps() {
       <header>
         <h1 className="font-serif text-3xl tracking-tight sm:text-4xl">Роадмапы</h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-          Сначала карта: откуда метод и в каком модуле он лежит. Ниже — те же модули
+          Сначала карта: откуда метод и в каком модуле он лежит. Ниже - те же модули
           по маршрутам. Ссылка открывает конспект или карточку, которая уже есть в курсе.
         </p>
         <nav className="mt-5 flex flex-wrap gap-2">

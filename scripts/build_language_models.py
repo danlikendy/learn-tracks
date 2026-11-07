@@ -44,7 +44,7 @@ TOPICS = [
         "answers": SCRIPT / "rag_answers.md",
         "notes_title": "RAG",
         "intro": (
-            "RAG — retrieval-augmented generation. Модель отвечает по найденным документам, "
+            "RAG - retrieval-augmented generation. Модель отвечает по найденным документам, "
             "а не только по весам. Формулы ниже из Lewis et al., 2020, из BM25 "
             "(Robertson, Zaragoza, 2009) и из dense retrieval (Karpukhin et al., 2020). "
             "Текст статей сюда не переносился."

@@ -62,7 +62,7 @@ export const CONCEPTS: Concept[] = [
     },
   ),
 
-  // —— Introduction ——
+  // -- Introduction --
   node('intro', 'Introduction', ['intro-ml-eng', 'intro-vs-ai', 'intro-skills'], {
     blurb: 'Роли, отличия, зона ответственности.',
   }),
@@ -70,7 +70,7 @@ export const CONCEPTS: Concept[] = [
   node('intro-vs-ai', 'ML Engineer vs AI Engineer'),
   node('intro-skills', 'Skills and Responsibilities'),
 
-  // —— Mathematical Foundations ——
+  // -- Mathematical Foundations --
   node('math-found', 'Mathematical Foundations', ['la', 'calc', 'disc-math', 'stats-block', 'prob-block'], {
     ...at(lm, 'Векторы и расстояния'),
   }),
@@ -116,7 +116,7 @@ export const CONCEPTS: Concept[] = [
   node('prob-rv-pdf', 'Random Variances, PDFs', [], { ...at(stats, 'Функция нормального распределения') }),
   node('prob-bayes', 'Bayes Theorem'),
 
-  // —— Programming Fundamentals ——
+  // -- Programming Fundamentals --
   node('prog-fund', 'Programming Fundamentals', ['prog-syntax', 'prog-python', 'prog-oop', 'prog-libs'], {
     ...at(lm, 'sklearn и размерности'),
   }),
@@ -143,7 +143,7 @@ export const CONCEPTS: Concept[] = [
   node('lib-mpl', 'Matplotlib', [], { ...at(cv, 'Выводим изображение в Jupyter Notebook с помощью matplotlib') }),
   node('lib-seaborn', 'Seaborn', [], { ...at(lm, 'Матрица корреляции') }),
 
-  // —— Data Collection ——
+  // -- Data Collection --
   node('data-collection', 'Data Collection', ['dc-sources', 'dc-formats'], {
     ...at(ida, 'Введение в науку о данных. Виды и типы данных. Источники данных. Разведывательный анализ данных'),
   }),
@@ -166,7 +166,7 @@ export const CONCEPTS: Concept[] = [
   node('df-parquet', 'Parquet'),
   node('df-other', 'Other Data Formats'),
 
-  // —— Data Cleaning / Preprocessing ——
+  // -- Data Cleaning / Preprocessing --
   node('data-cleaning', 'Data Cleaning', ['prep-tech'], {
     ...at(ida, 'Цикл обработки данных'),
   }),
@@ -183,7 +183,7 @@ export const CONCEPTS: Concept[] = [
   node('prep-ae', 'Autoencoders'),
   node('prep-fsel', 'Feature Selection', [], { ...at(ida, 'Снижение размерности. Выделение признаков. Отбор признаков') }),
 
-  // —— Machine Learning (overview, types, sklearn) ——
+  // -- Machine Learning (overview, types, sklearn) --
   node('ml-core', 'ML overview & Scikit-learn', ['ml-what', 'ml-types', 'sklearn-block'], {
     ...at(ida, 'Основные классы моделей машинного обучения'),
   }),
@@ -207,7 +207,7 @@ export const CONCEPTS: Concept[] = [
   node('sk-predict', 'Prediction', [], { ...at(lm, 'Линейная регрессия') }),
   node('sk-tune', 'Tuning', [], { ...at(nm, 'Регуляризация градиентного бустинга') }),
 
-  // —— Supervised Learning (detail) ——
+  // -- Supervised Learning (detail) --
   node('supervised', 'Supervised Learning', ['sup-what', 'sup-cls', 'sup-reg'], {
     ...at(ida, 'Обучение с учителем'),
   }),
@@ -263,7 +263,7 @@ export const CONCEPTS: Concept[] = [
   node('reg-lasso', 'Lasso', [], { ...at(sq, 'L1-регуляризация') }),
   node('reg-ridge', 'Ridge', [], { ...at(sq, 'L2-регуляризация') }),
 
-  // —— Unsupervised Learning ——
+  // -- Unsupervised Learning --
   node('unsupervised', 'Unsupervised Learning', ['unsup-what', 'unsup-cluster', 'unsup-dimred'], {
     ...at(ida, 'Обучение без учителя'),
   }),
@@ -284,7 +284,7 @@ export const CONCEPTS: Concept[] = [
   node('ud-pca', 'Principal Component Analysis', [], { ...at(ida, 'Снижение размерности. Метод главных компонент') }),
   node('ud-ae', 'Autoencoders'),
 
-  // —— Reinforcement Learning ——
+  // -- Reinforcement Learning --
   node('reinforcement', 'Reinforcement Learning', ['rl-what', 'rl-dqn', 'rl-pg', 'rl-ac', 'rl-q'], {
     ...at(ida, 'Обучение с подкреплением'),
   }),
@@ -294,7 +294,7 @@ export const CONCEPTS: Concept[] = [
   node('rl-ac', 'Actor-Critic Methods'),
   node('rl-q', 'Q-Learning'),
 
-  // —— Model Evaluation ——
+  // -- Model Evaluation --
   node('model-eval', 'Model Evaluation', ['me-what', 'me-why', 'me-metrics', 'me-metrics-reg', 'me-val'], {
     ...at(ida, 'Методы оценки качества моделей классификации'),
   }),
@@ -335,7 +335,7 @@ export const CONCEPTS: Concept[] = [
   node('v-kfold', 'K-Fold Cross Validation', [], { ...at(ida, 'Как отделяют оценку от обучения') }),
   node('v-loocv', 'LOOCV', [], { ...at(ida, 'Как отделяют оценку от обучения') }),
 
-  // —— Deep Learning ——
+  // -- Deep Learning --
   node(
     'deep',
     'Deep Learning',
@@ -415,7 +415,7 @@ export const CONCEPTS: Concept[] = [
   node('dl-ae', 'Autoencoders'),
   node('dl-gan', 'Generative Adversarial Networks', [], { ...at(dl, 'Генеративная нейронная сеть, GAN') }),
 
-  // —— Advanced Concepts ——
+  // -- Advanced Concepts --
   node('advanced-ml', 'Advanced Concepts in ML', ['adv-nlp', 'adv-xai'], {
     blurb: 'NLP, объяснимость.',
   }),

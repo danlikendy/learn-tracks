@@ -116,7 +116,7 @@ export function Account() {
                       return (
                         <li key={`${visit.kind}-${visit.id}`}>
                           {visit.kind === 'card' ? 'карточка' : 'модуль'}{' '}
-                          {visit.title} — {formatDuration(visit.ms)} ({share}%)
+                          {visit.title} - {formatDuration(visit.ms)} ({share}%)
                         </li>
                       )
                     })}

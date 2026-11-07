@@ -210,7 +210,7 @@ def convert_formulas(text: str) -> str:
 
 
 def prose_math(text: str) -> str:
-    text = text.replace("мю - среднее, sigma^2 - дисперсия, X_ - оценка среднего", r"$\mu$ — среднее, $\sigma^2$ — дисперсия, $\bar{X}$ — оценка среднего")
+    text = text.replace("мю - среднее, sigma^2 - дисперсия, X_ - оценка среднего", r"$\mu$ - среднее, $\sigma^2$ - дисперсия, $\bar{X}$ - оценка среднего")
     text = text.replace("D_i = средний чек в B_i - средний чек в A_i", r"$D_i$ = средний чек в $B_i$ − средний чек в $A_i$")
     text = text.replace("X_ = N(мю, (sigma_2)/n)", r"$\bar{X} \sim \mathcal{N}(\mu, \sigma^2/n)$")
     text = text.replace("p(x_i)=1/n", r"$p(x_i)=1/n$")
@@ -243,8 +243,8 @@ def prose_math(text: str) -> str:
     )
     text = text.replace("∑^n_(i=1)", r"$\sum_{i=1}^{n}$")
     text = text.replace("∑^n_(x=1)", r"$\sum_{x=1}^{n}$")
-    text = text.replace("- x_i —", r"- $x_i$ —")
-    text = text.replace("- P(X=x_i) —", r"- $P(X=x_i)$ —")
+    text = text.replace("- x_i -", r"- $x_i$ -")
+    text = text.replace("- P(X=x_i) -", r"- $P(X=x_i)$ -")
     text = text.replace("X∼N(μ,σ²)", r"$X \sim \mathcal{N}(\mu,\sigma^2)$")
     text = text.replace("X∼N(μ,σ^2)", r"$X \sim \mathcal{N}(\mu,\sigma^2)$")
     text = text.replace("X∼U_[a,b]", r"$X \sim U_{[a,b]}$")
@@ -546,18 +546,18 @@ def emit_prose_line(s: str) -> list[str]:
         return ["$$", ascii_formula(s), "$$", ""]
     for name in APIS:
         s = s.replace(f"{name}()", f"`{name}()`")
-    m_pen = re.match(r"^(penalty\s*=\s*['\"]?[\w]+['\"]?)\s*[—–-]\s*(.+)$", s)
+    m_pen = re.match(r"^(penalty\s*=\s*['\"]?[\w]+['\"]?)\s*[-–-]\s*(.+)$", s)
     if m_pen:
-        return [f"- `{m_pen.group(1)}` — {m_pen.group(2)}", ""]
+        return [f"- `{m_pen.group(1)}` - {m_pen.group(2)}", ""]
     if re.match(r"^penalty\s*=", s, re.I):
         return [f"- `{s}`", ""]
-    if re.match(r"^[10] — ", s):
+    if re.match(r"^[10] - ", s):
         return [f"- {s}", ""]
-    if ";" in s and s.count("—") >= 2 and len(s) > 140:
+    if ";" in s and s.count("-") >= 2 and len(s) > 140:
         parts = [p.strip(" ;") for p in s.split(";") if p.strip()]
         if len(parts) >= 3:
             return [f"- {p}" for p in parts] + [""]
-    m_def = re.match(r"^([^—\n]{2,90}) — (.+)$", s)
+    m_def = re.match(r"^([^-\n]{2,90}) - (.+)$", s)
     if m_def:
         term = m_def.group(1).strip()
         rest = m_def.group(2).strip()
@@ -567,7 +567,7 @@ def emit_prose_line(s: str) -> list[str]:
             and not term.startswith(("Если", "Чтобы", "Когда", "После", "-", "•"))
             and not re.search(r"[_^∼✔✔️σμλ]", term)
         ):
-            s = f"**{term}** — {rest}"
+            s = f"**{term}** - {rest}"
     return [s, ""]
 
 
@@ -748,11 +748,11 @@ def to_markdown(
         prefix_heads = {
             "A/B-тестирование, или сплит-тестирование": "A/B-тестирование",
             "Главная задача бизнеса": "Метрики бизнеса",
-            "Одна из самых важных метрик — это конверсия": "Конверсия и воронка",
+            "Одна из самых важных метрик - это конверсия": "Конверсия и воронка",
             "Целевая метрика качества модели": "Онлайн- и офлайн-метрики",
             "У A/B-теста есть проблема подглядывания": "Проблема подглядывания",
             "А/В-тест мы провели": "Гипотезы A/B-теста",
-            "Пайплайн — это средство автоматизации": "Пайплайны",
+            "Пайплайн - это средство автоматизации": "Пайплайны",
         }
         for prefix, heading in prefix_heads.items():
             if stripped.startswith(prefix):
