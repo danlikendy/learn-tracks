@@ -1618,3 +1618,13 @@ else:
 https://code.s3.yandex.net/data-analyst/DA2024/Statistical_Hypotheses_MathHelpPlanet.pdf
 
 http://www.machinelearning.ru/wiki/index.php?title=Проверка_статистических_гипотез
+
+---
+
+## Рекомендуемые источники
+
+- **The Elements of Statistical Learning** — Hastie, Tibshirani, Friedman (https://web.stanford.edu/~hastie/ElemStatLearn/)
+- **An Introduction to Statistical Learning** — James, Witten, Hastie, Tibshirani (https://www.statlearning.com/)
+- **Курс по статистике** — Khan Academy (https://ru.khanacademy.org/math/statistics-probability)
+- **3Blue1Brown** — Вероятность и статистика: https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitg9cBHm7
+- **Практика** — Kaggle competitions (https://www.kaggle.com/competitions)

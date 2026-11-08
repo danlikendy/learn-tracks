@@ -788,3 +788,12 @@ clf = LogisticRegression(random_state=42, max_iter=1000)
 clf.fit(X_train, y_train)
 print('Accuracy на обучающей выборке:', clf.score(X_train, y_train))
 ```
+
+---
+
+## Рекомендуемые источники
+
+- **Speech and Language Processing** — Jurafsky, Martin (https://web.stanford.edu/~jurafsky/slp3/)
+- **Natural Language Processing with Python** — Bird, Klein, Loper (https://www.nltk.org/book/)
+- **The Hugging Face Course** — https://huggingface.co/learn/nlp-course
+- **Курс по NLP** — Stanford CS224N (https://web.stanford.edu/class/cs224n/)

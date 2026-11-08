@@ -262,3 +262,12 @@ print(corpus[int(order[0])], round(float(scores[order[0]]), 3))
 `normalize_embeddings=True` делает косинус скалярным произведением. Верхняя строка должна быть про срок, не про неустойку: вопрос про срок. Если верхней оказалась неустойка, на этом корпусе модель эмбеддингов перепутала темы, и это видно сразу, до генерации ответа.
 
 Опора: тот же BM25, что Robertson, Zaragoza, 2009, в форме со сглаженным IDF. Кодировщик кусков - тот класс биэнкодеров, что у Karpukhin et al., 2020. Курс Hugging Face разбирает модели и датасеты, которыми такой кодировщик загружают: [huggingface.co/learn/llm-course](https://huggingface.co/learn/llm-course/chapter1/1).
+
+---
+
+## Рекомендуемые источники
+
+- **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** — Lewis et al., 2020 (https://arxiv.org/abs/2005.11401)
+- **LLM Powered Applications** — DeepLearning.AI (https://www.deeplearning.ai/short-courses/llm-powered-apps-with-langchain/)
+- **RAG from Scratch** — https://github.com/SeanLee387/RAG-from-scratch
+- **Hugging Face RAG tutorial** — https://huggingface.co/docs/transformers/main/en/rag

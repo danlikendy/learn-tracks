@@ -2708,3 +2708,14 @@ Model.eval() метод
 ```
 
 В Pytorch у модели есть два метода: train() и eval(). Один метод используется для фазы обучения, другой для фазы предсказания. Но что именно делает eval()? Он меняет поведение слоёв BatchNorm и Dropout. При eval() в BatchNorm статистики батча не считаются, а используются аккумулированные и подсчитанные ранее. А Dropout слой перестаёт работать, то есть нейроны не «выключаются» (p=0).
+
+---
+
+## Рекомендуемые источники
+
+- **Deep Learning** — Ian Goodfellow, Yoshua Bengio, Aaron Courville (https://www.deeplearningbook.org/)
+- **Neural Networks and Deep Learning** — Michael Nielsen (http://neuralnetworksanddeeplearning.com/)
+- **Глубокое обучение** — Andrew Ng (https://www.coursera.org/learn/neural-networks-deep-learning)
+- **Machine Learning Yearning** — Andrew Ng (https://www.deeplearning.ai/practicing-ai/machine-learning-yearning/)
+- **3Blue1Brown** — Градиентный спуск и нейросети: https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000DxZrRlP4_yq
+- **Курс по PyTorch** — https://pytorch.org/tutorials/

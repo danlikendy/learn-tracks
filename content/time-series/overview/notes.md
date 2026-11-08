@@ -450,3 +450,11 @@ pred_test = model.predict(features_test)
 print("MAE обучающей выборки:", mean_absolute_error(target_train, pred_train))
 print("MAE тестовой выборки:", mean_absolute_error(target_test, pred_test))
 ```
+
+---
+
+## Рекомендуемые источники
+
+- **Forecasting: Principles and Practice** — Hyndman, Athanasopoulos (https://otexts.com/fpp3/)
+- **Time Series Analysis** — Wang, 2021 (https://arxiv.org/abs/2103.12427)
+- **Простое введение в временные ряды** — Kaggle Learn (https://www.kaggle.com/learn/time-series)
