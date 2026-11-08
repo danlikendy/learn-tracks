@@ -44,7 +44,6 @@ export const CONCEPTS: Concept[] = [
     'ml',
     'Machine Learning',
     [
-      'intro',
       'math-found',
       'prog-fund',
       'data-collection',
@@ -62,13 +61,6 @@ export const CONCEPTS: Concept[] = [
     },
   ),
 
-  // -- Introduction --
-  node('intro', 'Introduction', ['intro-ml-eng', 'intro-vs-ai', 'intro-skills'], {
-    blurb: 'Роли, отличия, зона ответственности.',
-  }),
-  node('intro-ml-eng', 'What is an ML Engineer?'),
-  node('intro-vs-ai', 'ML Engineer vs AI Engineer'),
-  node('intro-skills', 'Skills and Responsibilities'),
 
   // -- Mathematical Foundations --
   node('math-found', 'Mathematical Foundations', ['la', 'calc', 'disc-math', 'stats-block', 'prob-block'], {
