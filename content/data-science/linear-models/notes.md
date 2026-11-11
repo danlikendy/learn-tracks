@@ -987,11 +987,3 @@ plt.ylabel("Млн рублей")
 plt.xlabel("Порог")
 plt.title("Зависимость потерь в млн рублей от выбранного порога")
 ```
-
----
-
-## Рекомендуемые источники
-
-- **An Introduction to Statistical Learning** — James, Witten, Hastie, Tibshirani (https://www.statlearning.com/)
-- **The Elements of Statistical Learning** — Hastie, Tibshirani, Friedman (https://web.stanford.edu/~hastie/ElemStatLearn/)
-- **Глава 3** — Linear Regression, ISLR (https://www.statlearning.com/s/Chapter3.pdf)

@@ -426,11 +426,3 @@ print('Средняя оценка качества модели:', final_score)
 С кем вы работаете. Кто ваши коллеги, внутренние заказчики, подрядчики?
 
 Новые сотрудники обычно получают эту информацию бессистемно. Заполните эту анкету в первую же неделю работы. Тогда вы сможете планомерно решать задачи.
-
----
-
-## Рекомендуемые источники
-
-- **Machine Learning Yearning** — Andrew Ng (https://www.deeplearning.ai/practicing-ai/machine-learning-yearning/)
-- **Building Machine Learning Powered Applications** — Valliappa Lakshmanan (https://www.oreilly.com/library/view/building-machine-learning/9781098107956/)
-- **Google's Machine Learning Engineering** — https://developers.google.com/machine-learning/guides

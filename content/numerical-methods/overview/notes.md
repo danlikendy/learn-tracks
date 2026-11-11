@@ -1098,12 +1098,3 @@ print(roc_auc_score(target_valid, probabilities_one_valid))
 - Всегда закладывайте в код масштабируемость, чтобы оперативно вносить исправления и дополнения.
 
 От доработок никуда не деться, но в ваших силах сделать их максимально конструктивными.
-
----
-
-## Рекомендуемые источники
-
-- **Numerical Methods** — Wikipedia (https://en.wikipedia.org/wiki/Numerical_method)
-- **Introduction to Algorithms** — Cormen, Leiserson, Rivest, Stein (https://en.wikipedia.org/wiki/Introduction_to_Algorithms)
-- **Видео-лекции** — MIT 18.06 (Linear Algebra) — https://www.youtube.com/playlist?list=PLFDnEL24hIeEWg4Y90WUo5MMB26Xb5Glx
-- **Градиентный спуск** — https://en.wikipedia.org/wiki/Gradient_descent

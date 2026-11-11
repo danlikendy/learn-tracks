@@ -1533,12 +1533,3 @@ for i in range(16):
 plt.tight_layout()
 plt.show()
 ```
-
----
-
-## Рекомендуемые источники
-
-- **Deep Learning** — Goodfellow, Bengio, Courville (https://www.deeplearningbook.org/)
-- **Computer Vision: Algorithms and Applications** — Richard Szeliski (https://szeliski.org/Book/)
-- **PyTorch Computer Vision** — https://pytorch.org/tutorials/
-- **Курс по компьютерному зрению** — Stanford CS231n (https://cs231n.github.io/)

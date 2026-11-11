@@ -5821,12 +5821,3 @@ print(f'Метрика ROC-AUC на тестовой выборке: {roc_auc_sc
 | feature_engine.selection | DropDuplicateFeatures | Позволяет работать с дубликатами |
 | sklearn.neighbors | LocalOutlierFactor | Позволяет работать с выбросами |
 | imblearn.pipeline | make_pipeline, Pipeline | Позволяет работать с несбалансированными классами в моделях классификации |
-
----
-
-## Рекомендуемые источники
-
-- **Precision and Recall** — Wikipedia (https://en.wikipedia.org/wiki/Precision_and_recall)
-- **ROC Curve** — Wikipedia (https://en.wikipedia.org/wiki/Receiver_operating_characteristic)
-- **Calibration of Machine Learning** — https://arxiv.org/abs/1706.04599
-- **Handling Imbalanced Classes** — https://developers.google.com/machine-learning/data-prep/transform/imbalanced-data

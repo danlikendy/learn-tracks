@@ -1279,12 +1279,3 @@ $$
 равен $F_1$, если $A$ и $B$ - множества пикселей класса.
 
 Опора: определения пикселя, RGB и свёртки взяты из конспекта. В учебнике Яндекса отдельной главы про изображения нет.
-
----
-
-## Рекомендуемые источники
-
-- **Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow** — Aurélien Géron (https://github.com/ageron/handson-ml3)
-- **Machine Learning Yearning** — Andrew Ng (https://www.deeplearning.ai/practicing-ai/machine-learning-yearning/)
-- **Kaggle Learn** — https://www.kaggle.com/learn
-- **Google Machine Learning Crash Course** — https://developers.google.com/machine-learning/crash-course

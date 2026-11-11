@@ -425,14 +425,3 @@ print(tokenizer.decode(out[0], skip_special_tokens=True))
 ```
 
 Опора вызова: [курс Hugging Face](https://huggingface.co/learn/llm-course/chapter1/1), глава про `pipeline` и модели с Hub. Счёт внимания выше сверяется с карточкой «Самовнимание», температура - с карточкой про генерацию.
-
----
-
-## Рекомендуемые источники
-
-- **Attention Is All You Need** — Vaswani et al., 2017 (https://arxiv.org/abs/1706.03762)
-- **Deep Learning** — Goodfellow, Bengio, Courville (https://www.deeplearningbook.org/)
-- **The Annotated Transformer** — https://nlp.seas.harvard.edu/annotated-transformer/
-- **Hugging Face Course** — https://huggingface.co/learn/nlp-course
-- **LLM Book** — https://github.com/rasbt/LLMs-from-scratch
-- **Курс по NLP** — Stanford CS224N (https://web.stanford.edu/class/cs224n/)
