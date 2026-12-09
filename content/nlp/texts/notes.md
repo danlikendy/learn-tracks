@@ -121,11 +121,9 @@ r'[а-яА-ЯёЁ]'
 text = "@first_timee хоть я и школота, но поверь, у мы то же самый :d общество профилировать предмет типа)"
 ```
 
-$$
-
-re.sub(r'[^\text{а}-\text{яА}-\text{ЯёЁ} ]', ' ', text)
-
-$$
+```python
+re.sub(r'[^а-яА-ЯёЁ ]', ' ', text)
+```
 
 '             хоть я и школота  но поверь  у мы то же самый    общество профилировать предмет типа '
 
@@ -168,15 +166,7 @@ def lemmatize(text):
     return lemm_text
 
 def clear_text(text):
-```
-
-$$
-
-text = re.sub(r'[^\text{а}-\text{яА}-\text{ЯёЁ} ]', ' ', text)
-
-$$
-
-```python
+    text = re.sub(r'[^а-яА-ЯёЁ ]', ' ', text)
     return " ".join(text.split())
 print("Исходный текст:", corpus[0])
 print("Очищенный и лемматизированный текст:", lemmatize(clear_text(corpus[0])))
