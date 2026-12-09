@@ -43,6 +43,23 @@ function codeText(children: unknown): string {
   return ''
 }
 
+function CopyIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="5.5" y="5.5" width="8" height="8" rx="1.4" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M4.5 10.5H3.2A1.2 1.2 0 0 1 2 9.3V3.2A1.2 1.2 0 0 1 3.2 2h6.1a1.2 1.2 0 0 1 1.2 1.2V4.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+    </svg>
+  )
+}
+
+function CheckIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3.5 8.2 6.4 11 12.5 4.8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 function CodeBlock({ children }: { children: ReactNode }) {
   const [copied, setCopied] = useState(false)
   const text = codeText(children).replace(/\n$/, '')
@@ -51,14 +68,15 @@ function CodeBlock({ children }: { children: ReactNode }) {
     <div className="note-code">
       <button
         type="button"
-        className="copy-btn rounded-full border border-[var(--line)] px-4 py-2 text-sm"
+        className="copy-btn"
+        aria-label={copied ? 'Скопировано' : 'Скопировать код'}
         onClick={async () => {
           await navigator.clipboard.writeText(text)
           setCopied(true)
           window.setTimeout(() => setCopied(false), 1400)
         }}
       >
-        {copied ? 'Скопировано' : 'Копировать'}
+        {copied ? <CheckIcon /> : <CopyIcon />}
       </button>
       <pre>{children}</pre>
     </div>

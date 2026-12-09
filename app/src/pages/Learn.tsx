@@ -107,8 +107,8 @@ function NotesPanel({ topic }: { topic: Topic }) {
   const rest = toc.filter((entry) => !used.has(entry.id))
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <aside className="lg:sticky lg:top-24 lg:self-start">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+      <aside className="min-w-0 overflow-hidden lg:sticky lg:top-24 lg:self-start">
         <p className="mb-3 text-xs uppercase tracking-wide text-[var(--muted)]">
           Содержание
         </p>
@@ -136,7 +136,7 @@ function NotesPanel({ topic }: { topic: Topic }) {
           ))}
         </nav>
       </aside>
-      <article>
+      <article className="min-w-0 max-w-full">
         <MarkdownBody source={source} />
       </article>
     </div>
