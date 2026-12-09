@@ -6,6 +6,7 @@ import { ROADMAP } from '../lib/roadmap'
 type Node = {
   id: string
   label: string
+  title?: string
   blurb: string
   topicId?: string
   children: string[]
@@ -32,7 +33,8 @@ const NODES: Node[] = [
       const found = TOPICS.find((entry) => entry.id === topic.id)
       return {
         id: topic.id,
-        label: found?.title ?? topic.id,
+        label: topic.label,
+        title: found?.title,
         blurb: topic.note,
         topicId: topic.id,
         children: [],
@@ -64,8 +66,8 @@ function parentOf(id: string): string | undefined {
 
 function chipSize(id: string): { w: number; h: number } {
   const label = BY_ID.get(id)?.label ?? id
-  const extra = childrenOf(id).length ? 18 : 0
-  return { w: Math.min(280, Math.max(120, 36 + extra + label.length * 8.2)), h: 38 }
+  const extra = childrenOf(id).length ? 28 : 0
+  return { w: Math.max(116, 48 + extra + label.length * 8.6), h: 38 }
 }
 
 function visibleFrom(opened: Set<string>): Set<string> {
@@ -270,7 +272,7 @@ export function KnowledgeGraph() {
       left: ORIGIN + pos.x,
       top: ORIGIN + pos.y,
       width: open ? 320 : size.w,
-      height: open ? 210 : size.h,
+      height: open ? 250 : size.h,
       borderRadius: open ? '1rem' : '999px',
       zIndex: open ? 8 : 1,
     }
@@ -366,7 +368,10 @@ export function KnowledgeGraph() {
                   onWheel={(event) => event.stopPropagation()}
                   onPointerDown={(event) => event.stopPropagation()}
                 >
-                  <p className="text-sm leading-6">{node.blurb}</p>
+                  {node.title && node.title !== node.label ? (
+                    <p className="font-serif text-sm leading-5">{node.title}</p>
+                  ) : null}
+                  <p className="mt-2 text-sm leading-6">{node.blurb}</p>
                   {node.topicId ? (
                     <Link
                       className="mt-3 inline-block text-sm text-[var(--accent)]"

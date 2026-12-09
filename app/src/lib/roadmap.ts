@@ -3,7 +3,7 @@ export type RoadStage = {
   title: string
   term: string
   lead: string
-  topics: { id: string; note: string }[]
+  topics: { id: string; label: string; note: string }[]
 }
 
 /**
@@ -19,10 +19,12 @@ export const ROADMAP: RoadStage[] = [
     topics: [
       {
         id: 'statistics',
+        label: 'Статистика',
         note: 'Вероятность (probability), распределения и проверка гипотез (hypothesis testing).',
       },
       {
         id: 'numerical-methods',
+        label: 'Численные методы',
         note: 'Сложность прямого метода, бисекция и градиентный спуск (gradient descent).',
       },
     ],
@@ -35,18 +37,22 @@ export const ROADMAP: RoadStage[] = [
     topics: [
       {
         id: 'ida',
+        label: 'Анализ данных',
         note: 'Постановка задачи, обучение с учителем (supervised learning) и без учителя (unsupervised learning).',
       },
       {
         id: 'linear-models',
+        label: 'Линейные модели',
         note: 'Линейная регрессия (linear regression), логистическая регрессия (logistic regression) и метрики.',
       },
       {
         id: 'supervised-quality',
+        label: 'Качество модели',
         note: 'Зазор, регуляризация (regularization) и проверка качества на отложенной выборке.',
       },
       {
         id: 'ml-business',
+        label: 'Бизнес-метрики',
         note: 'Воронка, денежные метрики и A/B-тест.',
       },
     ],
@@ -59,18 +65,22 @@ export const ROADMAP: RoadStage[] = [
     topics: [
       {
         id: 'deep-learning',
+        label: 'Нейросети',
         note: 'Нейрон, обратное распространение ошибки (backpropagation) и PyTorch.',
       },
       {
         id: 'nlp',
+        label: 'Тексты',
         note: 'Мешок слов, TF-IDF и эмбеддинги (embeddings), вплоть до BERT.',
       },
       {
         id: 'computer-vision',
+        label: 'Зрение',
         note: 'Пиксель, свёртка (convolution), детекция и сегментация.',
       },
       {
         id: 'time-series',
+        label: 'Временные ряды',
         note: 'Стационарность, лаги и прогноз временного ряда (time series).',
       },
     ],
@@ -83,10 +93,12 @@ export const ROADMAP: RoadStage[] = [
     topics: [
       {
         id: 'llm',
+        label: 'Языковые модели',
         note: 'Вероятность следующего токена (token), внимание (attention) и генерация.',
       },
       {
         id: 'rag',
+        label: 'RAG',
         note: 'Поиск фрагмента документа и ответ, который на этот фрагмент опирается (retrieval-augmented generation).',
       },
     ],

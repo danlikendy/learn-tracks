@@ -330,8 +330,6 @@ html[data-theme="dark"] .select-control {
 
 .kg-card-label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   text-align: center;
   white-space: nowrap;
 }
