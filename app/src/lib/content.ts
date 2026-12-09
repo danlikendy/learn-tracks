@@ -9,16 +9,17 @@ export type Topic = {
   trackTitle: string
 }
 
+/** Same sequence as content/tracks.json: foundations, classical ML, representations, language. */
 const TRACK_ORDER = [
-  'data-science',
   'statistics',
   'numerical-methods',
+  'data-science',
   'ml-business',
   'deep-learning',
   'nlp',
-  'language-models',
   'computer-vision',
   'time-series',
+  'language-models',
 ]
 
 type TopicFile = { id?: string; title?: string; trackId?: string }
