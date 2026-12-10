@@ -3,7 +3,7 @@ import Markdown from 'react-markdown'
 import rehypeKatex from 'rehype-katex'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
-import { slugifyHeading } from '../lib/content'
+import { nextHeadingId } from '../lib/content'
 
 type MdastNode = {
   type?: string
@@ -22,9 +22,10 @@ function mdastText(node: MdastNode): string {
 
 function remarkHeadingIds() {
   return (tree: MdastNode) => {
+    const seen = new Map<string, number>()
     const walk = (node: MdastNode) => {
       if (node.type === 'heading') {
-        const id = slugifyHeading(mdastText(node))
+        const id = nextHeadingId(seen, mdastText(node))
         node.data = node.data ?? {}
         node.data.hProperties = { ...(node.data.hProperties ?? {}), id }
       }

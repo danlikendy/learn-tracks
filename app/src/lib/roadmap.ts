@@ -104,3 +104,24 @@ export const ROADMAP: RoadStage[] = [
     ],
   },
 ]
+
+export function topicPlace(id: string): {
+  index: number
+  total: number
+  stageTitle: string
+  prevId?: string
+  nextId?: string
+} | null {
+  const ids = ROADMAP.flatMap((stage) =>
+    stage.topics.map((topic) => ({ id: topic.id, stageTitle: stage.title })),
+  )
+  const index = ids.findIndex((topic) => topic.id === id)
+  if (index < 0) return null
+  return {
+    index,
+    total: ids.length,
+    stageTitle: ids[index].stageTitle,
+    prevId: ids[index - 1]?.id,
+    nextId: ids[index + 1]?.id,
+  }
+}

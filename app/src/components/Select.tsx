@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
-type Option = { value: string; label: string }
+type Option = { value: string; label: string; group?: string }
 
 export function Select({
   value,
@@ -42,8 +42,11 @@ export function Select({
           role="listbox"
           className="absolute z-30 mt-1 max-h-64 w-max min-w-full max-w-[min(28rem,90vw)] overflow-auto rounded-xl border border-[var(--line)] bg-[var(--bg)] py-1 shadow-lg"
         >
-          {options.map((option) => (
+          {options.map((option, index) => (
             <li key={option.value}>
+              {option.group && option.group !== options[index - 1]?.group ? (
+                <p className="px-3 pb-1 pt-2 text-xs text-[var(--muted)]">{option.group}</p>
+              ) : null}
               <button
                 type="button"
                 role="option"

@@ -161,11 +161,43 @@ html[data-theme="dark"] .select-control {
   transition: opacity 0.22s ease, background 0.22s ease;
 }
 
-.note-code .copy-btn:hover,
+.note-code:hover .copy-btn,
+.note-code:focus-within .copy-btn,
 .note-code .copy-btn:focus-visible {
   opacity: 1;
   background: color-mix(in oklab, var(--bg) 86%, transparent);
   outline: none;
+}
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  height: 3px;
+  transform-origin: left center;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.toc-fold {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.8rem;
+}
+
+.toc-fold summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-nav a[aria-current='true'] {
+  color: var(--fg);
 }
 
 .prose-note pre {
