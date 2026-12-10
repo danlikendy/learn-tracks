@@ -41,7 +41,7 @@ export function Layout() {
   return (
     <div className="min-h-svh">
       <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[var(--bg)]">
-        <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl min-w-0 items-center gap-4 px-4 py-3">
           <NavLink to="/" end className="shrink-0 font-serif text-lg tracking-tight">
             Learn Tracks
           </NavLink>
@@ -82,22 +82,20 @@ export function Layout() {
             </button>
           </div>
         </div>
-        <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm md:hidden">
+        <nav className="flex w-full max-w-full flex-wrap gap-2 px-4 pb-3 text-sm md:hidden">
           {[...primary, ...account].map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.end}
-              className={({ isActive }) =>
-                `shrink-0 ${linkClass(isActive)}`
-              }
+              className={({ isActive }) => linkClass(isActive)}
             >
               {link.label}
             </NavLink>
           ))}
         </nav>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main className="mx-auto min-w-0 max-w-6xl px-4 py-8">
         <Outlet />
       </main>
     </div>

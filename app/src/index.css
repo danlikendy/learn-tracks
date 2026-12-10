@@ -4,8 +4,8 @@
 @custom-variant dark (&:where(html[data-theme="dark"], html[data-theme="dark"] *));
 
 @theme {
-  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-sans: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
@@ -17,7 +17,8 @@ body,
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
   background: var(--bg);
   color: var(--fg);
 }
@@ -74,6 +75,8 @@ html[data-theme="dark"] .select-control {
 
 .katex-display {
   display: block;
+  max-width: 100%;
+  min-width: 0;
   margin: 1.35rem 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -86,7 +89,8 @@ html[data-theme="dark"] .select-control {
 }
 
 .prose-note {
-  max-width: 46rem;
+  max-width: min(46rem, 100%);
+  min-width: 0;
 }
 
 .prose-note h1,
@@ -121,23 +125,84 @@ html[data-theme="dark"] .select-control {
 
 .prose-note a {
   color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.katex-error {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .note-code {
   position: relative;
+  max-width: 100%;
+  min-width: 0;
   margin: 1rem 0;
 }
 
 .note-code .copy-btn {
   position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
+  top: 0.4rem;
+  right: 0.4rem;
   z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.22s ease, background 0.22s ease;
+}
+
+.note-code:hover .copy-btn,
+.note-code:focus-within .copy-btn,
+.note-code .copy-btn:focus-visible {
   opacity: 1;
-  background: var(--bg);
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  outline: none;
+}
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  height: 3px;
+  transform-origin: left center;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.toc-fold {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.8rem;
+}
+
+.toc-fold summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-nav a[aria-current='true'] {
+  color: var(--fg);
 }
 
 .prose-note pre {
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   padding: 1rem 1.1rem 1rem;
   border-radius: 0.75rem;
@@ -153,6 +218,7 @@ html[data-theme="dark"] .select-control {
 
 .prose-note table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   margin: 1rem 0;
   font-size: 0.9rem;
@@ -164,6 +230,7 @@ html[data-theme="dark"] .select-control {
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
 
 .prose-note th {
@@ -255,21 +322,19 @@ html[data-theme="dark"] .select-control {
   border-radius: 99px;
 }
 
+.toc-nav a {
+  overflow-wrap: anywhere;
+}
 
 .kg-card {
   position: absolute;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  overflow: visible;
+  overflow: hidden;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg);
-  color: var(--fg);
-  transform-origin: top center;
-}
-
-.kg-card-root .kg-card-head {
   color: var(--fg);
 }
 
@@ -277,10 +342,10 @@ html[data-theme="dark"] .select-control {
   z-index: 8;
   overflow: hidden;
   border-color: var(--accent);
+  border-radius: 1rem;
 }
 
 .kg-card-head {
-  position: relative;
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -298,43 +363,15 @@ html[data-theme="dark"] .select-control {
 .kg-card-label {
   min-width: 0;
   text-align: center;
+  white-space: nowrap;
 }
 
 .kg-card-body {
   min-height: 0;
   flex: 1;
   overflow: auto;
-  padding: 0 0.85rem 0.85rem;
+  padding: 0 0.9rem 0.9rem;
   cursor: default;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-.kg-card-body .prose-note {
-  max-width: none;
-  font-size: 0.9rem;
-}
-
-.kg-card-body .prose-note h1,
-.kg-card-body .prose-note h2,
-.kg-card-body .prose-note h3 {
-  font-size: 1.05rem;
-  margin: 0.6rem 0 0.35rem;
-}
-
-.kg-card-body .prose-note p,
-.kg-card-body .prose-note ul,
-.kg-card-body .prose-note ol {
-  margin: 0.45rem 0;
-  line-height: 1.55;
-}
-
-.kg-card-body .note-figure {
-  margin: 0.7rem auto;
-}
-
-.kg-card-body .note-figure img {
-  max-height: 9rem;
 }
 
 .kg-mark {
@@ -344,12 +381,7 @@ html[data-theme="dark"] .select-control {
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: 1rem;
   line-height: 1;
   color: var(--muted);
   cursor: pointer;
-}
-
-.kg-mark:hover {
-  color: var(--fg);
 }

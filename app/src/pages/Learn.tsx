@@ -1,12 +1,19 @@
-import { useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { MarkdownBody } from '../components/MarkdownBody'
 import { Select } from '../components/Select'
-import { TOPICS, getTopic, notesToc, type Topic } from '../lib/content'
+import { TOPICS, getTopic, notesToc, type TocEntry, type Topic } from '../lib/content'
+import { ROADMAP, topicPlace } from '../lib/roadmap'
+import { loadLastTopic, saveLastTopic } from '../lib/storage'
 
 export function Learn() {
   const [params, setParams] = useSearchParams()
-  const topic = getTopic(params.get('topic'))
+  const requested = params.get('topic')
+  const known = TOPICS.some((entry) => entry.id === requested)
+  const topic = getTopic(known ? requested : loadLastTopic())
+  const place = topicPlace(topic.id)
+  const [read, setRead] = useState(0)
+  const topicParam = params.get('topic')
 
   function patch(next: Record<string, string | null>) {
     const copy = new URLSearchParams(params)
@@ -17,25 +24,48 @@ export function Learn() {
     setParams(copy, { replace: true })
   }
 
+  useEffect(() => {
+    saveLastTopic(topic.id)
+    if (topicParam === topic.id) return
+    const copy = new URLSearchParams(params)
+    copy.set('topic', topic.id)
+    setParams(copy, { replace: true })
+  }, [topic.id, topicParam, params, setParams])
+
+  const options = ROADMAP.flatMap((stage) =>
+    stage.topics.map((entry) => ({
+      value: entry.id,
+      label: getTopic(entry.id).title,
+      group: stage.title,
+    })),
+  )
+
   return (
     <div className="flex flex-col gap-8">
+      <div
+        className="reading-progress"
+        style={{ transform: `scaleX(${read})` }}
+        aria-hidden="true"
+      />
       <section>
-        <p className="text-sm text-[var(--muted)]">{topic.trackTitle}</p>
+        <p className="text-sm text-[var(--muted)]">
+          {place
+            ? `${place.stageTitle} · ${place.index + 1} из ${place.total}`
+            : topic.trackTitle}
+        </p>
         <div className="mt-3">
           <Select
             value={topic.id}
             onChange={(id) => patch({ topic: id })}
-            options={TOPICS.map((entry) => ({
-              value: entry.id,
-              label: entry.title,
-            }))}
+            options={options}
           />
         </div>
         <h1 className="mt-4 font-serif text-3xl tracking-tight sm:text-4xl">
           {topic.title}
         </h1>
       </section>
-      <NotesPanel topic={topic} />
+      <NotesPanel topic={topic} onRead={setRead} />
+      <TopicPager topic={topic} />
     </div>
   )
 }
@@ -81,19 +111,120 @@ const TOC_GROUPS: Record<string, { title: string; headings: string[] }[]> = {
   ],
 }
 
-function NotesPanel({ topic }: { topic: Topic }) {
+function TopicPager({ topic }: { topic: Topic }) {
+  const place = topicPlace(topic.id)
+  if (!place) return null
+  const prev = place.prevId ? getTopic(place.prevId) : null
+  const next = place.nextId ? getTopic(place.nextId) : null
+  return (
+    <nav className="grid gap-3 border-t border-[var(--line)] pt-6 sm:grid-cols-2">
+      {prev ? (
+        <Link
+          className="rounded-xl border border-[var(--line)] px-4 py-3"
+          to={`/learn?topic=${prev.id}`}
+        >
+          <span className="text-xs text-[var(--muted)]">Назад</span>
+          <span className="mt-1 block font-serif">{prev.title}</span>
+        </Link>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <Link
+          className="rounded-xl border border-[var(--line)] px-4 py-3 sm:text-right"
+          to={`/learn?topic=${next.id}`}
+        >
+          <span className="text-xs text-[var(--muted)]">Дальше</span>
+          <span className="mt-1 block font-serif">{next.title}</span>
+        </Link>
+      ) : null}
+    </nav>
+  )
+}
+
+function NotesPanel({
+  topic,
+  onRead,
+}: {
+  topic: Topic
+  onRead: (value: number) => void
+}) {
   const source = notesForStudy(topic)
-  const toc = notesToc(source).filter((entry) => entry.level === 2)
+  const toc = useMemo(
+    () => notesToc(source).filter((entry) => entry.level === 2),
+    [source],
+  )
+  const tocKey = toc.map((entry) => entry.id).join('|')
+  const [query, setQuery] = useState('')
+  const [current, setCurrent] = useState<string | null>(null)
 
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1))
-    if (!id) return
+    setQuery('')
+    setCurrent(null)
+  }, [topic.id])
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem(`learn-tracks.scroll.${topic.id}`)
+    const onScroll = () => {
+      const doc = document.documentElement
+      const max = doc.scrollHeight - doc.clientHeight
+      onRead(max > 0 ? doc.scrollTop / max : 0)
+      sessionStorage.setItem(`learn-tracks.scroll.${topic.id}`, String(doc.scrollTop))
+    }
+    const hash = decodeURIComponent(window.location.hash.slice(1))
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ block: 'start' })
+      if (hash && document.getElementById(hash)) {
+        document.getElementById(hash)?.scrollIntoView({ block: 'start' })
+      } else {
+        window.scrollTo(0, saved ? Number(saved) : 0)
+      }
+      onScroll()
     })
-    return () => window.cancelAnimationFrame(frame)
-  }, [topic.id, source])
-  const groups = TOC_GROUPS[topic.id]
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [topic.id, source, onRead])
+
+  useEffect(() => {
+    const nodes = toc
+      .map((entry) => document.getElementById(entry.id))
+      .filter((node): node is HTMLElement => Boolean(node))
+    if (!nodes.length) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible[0]) setCurrent(visible[0].target.id)
+      },
+      { rootMargin: '-80px 0px -65% 0px', threshold: [0, 1] },
+    )
+    for (const node of nodes) observer.observe(node)
+    return () => observer.disconnect()
+  }, [toc, tocKey])
+
+  useEffect(() => {
+    if (!current) return
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(
+      `.toc-nav a[href="#${CSS.escape(current)}"]`,
+    )) {
+      const nav = link.closest<HTMLElement>('.toc-nav')
+      if (!nav || nav.offsetParent === null) continue
+      const navRect = nav.getBoundingClientRect()
+      const linkRect = link.getBoundingClientRect()
+      if (linkRect.top < navRect.top || linkRect.bottom > navRect.bottom) {
+        nav.scrollTop += linkRect.top - navRect.top - nav.clientHeight / 3
+      }
+    }
+  }, [current])
+
+  const needle = query.trim().toLowerCase()
+  const visible = needle
+    ? toc.filter((entry) => entry.title.toLowerCase().includes(needle))
+    : toc
+  const groups = needle ? undefined : TOC_GROUPS[topic.id]
   const used = new Set<string>()
   const grouped = groups?.map((group) => ({
     title: group.title,
@@ -104,41 +235,82 @@ function NotesPanel({ topic }: { topic: Topic }) {
       return [entry]
     }),
   }))
-  const rest = toc.filter((entry) => !used.has(entry.id))
+  const rest = visible.filter((entry) => !used.has(entry.id))
+
+  function pick() {
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      document.querySelectorAll('details.toc-fold').forEach((node) => {
+        node.removeAttribute('open')
+      })
+    }
+  }
+
+  const nav = (
+    <nav className="toc-nav flex max-h-[70vh] flex-col gap-1 overflow-auto text-sm">
+      <input
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Найти раздел"
+        aria-label="Найти раздел"
+        className="mb-2 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1 text-sm"
+      />
+      {grouped
+        ? grouped.map((group) => (
+            <div key={group.title} className="mb-3 flex flex-col gap-1">
+              <p className="text-xs text-[var(--fg)]">{group.title}</p>
+              {group.entries.map((entry) => (
+                <TocLink key={entry.id} entry={entry} current={current} onPick={pick} />
+              ))}
+            </div>
+          ))
+        : null}
+      {(grouped ? rest : visible).map((entry) => (
+        <TocLink key={entry.id} entry={entry} current={current} onPick={pick} />
+      ))}
+      {visible.length === 0 ? (
+        <p className="text-[var(--muted)]">Такого раздела нет.</p>
+      ) : null}
+    </nav>
+  )
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <aside className="lg:sticky lg:top-24 lg:self-start">
-        <p className="mb-3 text-xs uppercase tracking-wide text-[var(--muted)]">
-          Содержание
-        </p>
-        <nav className="toc-nav flex max-h-[70vh] flex-col gap-1 overflow-auto text-sm">
-          {grouped
-            ? grouped.map((group) => (
-                <div key={group.title} className="mb-3 flex flex-col gap-1">
-                  <p className="text-xs text-[var(--fg)]">{group.title}</p>
-                  {group.entries.map((entry) => (
-                    <a key={entry.id} href={`#${entry.id}`} className="pl-3 text-[var(--muted)]">
-                      {entry.title}
-                    </a>
-                  ))}
-                </div>
-              ))
-            : null}
-          {(grouped ? rest : toc).map((entry) => (
-            <a
-              key={entry.id + entry.title}
-              href={`#${entry.id}`}
-              className={entry.level === 1 ? 'text-[var(--fg)]' : 'pl-3 text-[var(--muted)]'}
-            >
-              {entry.title}
-            </a>
-          ))}
-        </nav>
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+      <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start lg:overflow-hidden">
+        <details className="toc-fold lg:hidden">
+          <summary className="text-sm">Содержание</summary>
+          <div className="mt-3">{nav}</div>
+        </details>
+        <div className="hidden lg:block">
+          <p className="mb-3 text-xs uppercase tracking-wide text-[var(--muted)]">
+            Содержание
+          </p>
+          {nav}
+        </div>
       </aside>
-      <article>
+      <article className="min-w-0 max-w-full">
         <MarkdownBody source={source} />
       </article>
     </div>
+  )
+}
+
+function TocLink({
+  entry,
+  current,
+  onPick,
+}: {
+  entry: TocEntry
+  current: string | null
+  onPick: () => void
+}) {
+  return (
+    <a
+      href={`#${entry.id}`}
+      aria-current={current === entry.id ? 'true' : undefined}
+      className={entry.level === 1 ? 'text-[var(--fg)]' : 'pl-3 text-[var(--muted)]'}
+      onClick={onPick}
+    >
+      {entry.title}
+    </a>
   )
 }

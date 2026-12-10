@@ -9,16 +9,17 @@ export type Topic = {
   trackTitle: string
 }
 
+/** Same sequence as content/tracks.json: foundations, classical ML, representations, language. */
 const TRACK_ORDER = [
-  'data-science',
   'statistics',
   'numerical-methods',
+  'data-science',
   'ml-business',
   'deep-learning',
   'nlp',
-  'language-models',
   'computer-vision',
   'time-series',
+  'language-models',
 ]
 
 type TopicFile = { id?: string; title?: string; trackId?: string }
@@ -136,6 +137,13 @@ export function slugifyHeading(raw: string): string {
     .replace(/^-|-$/g, '')
 }
 
+export function nextHeadingId(seen: Map<string, number>, raw: string): string {
+  const base = slugifyHeading(raw) || 'section'
+  const count = (seen.get(base) ?? 0) + 1
+  seen.set(base, count)
+  return count === 1 ? base : `${base}-${count}`
+}
+
 function prettyMath(inner: string): string {
   return inner
     .replace(/R\^2/g, 'R²')
@@ -148,6 +156,7 @@ function prettyMath(inner: string): string {
 
 export function notesToc(source: string): TocEntry[] {
   const entries: TocEntry[] = []
+  const seen = new Map<string, number>()
   let inCode = false
   for (const line of source.split('\n')) {
     if (line.trim().startsWith('```')) {
@@ -155,12 +164,15 @@ export function notesToc(source: string): TocEntry[] {
       continue
     }
     if (inCode) continue
-    const match = /^(#{1,2})\s+(.+)$/.exec(line)
+    const match = /^(#{1,6})\s+(.+)$/.exec(line)
     if (!match) continue
+    const id = nextHeadingId(seen, match[2])
+    const level = match[1].length
+    if (level > 2) continue
     entries.push({
-      id: slugifyHeading(match[2]),
+      id,
       title: displayHeading(match[2]),
-      level: match[1].length,
+      level,
     })
   }
   return entries
