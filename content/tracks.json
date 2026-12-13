@@ -1,12 +1,6 @@
 {
   "tracks": [
     {
-      "id": "data-science",
-      "title": "Data Science",
-      "summary": "Линейные модели и качество обучения с учителем.",
-      "status": "in_progress"
-    },
-    {
       "id": "statistics",
       "title": "Статистический анализ данных",
       "summary": "Комбинаторика, вероятность, распределения и гипотезы.",
@@ -16,6 +10,12 @@
       "id": "numerical-methods",
       "title": "Численные методы",
       "summary": "Сложность, бисекция, градиентный спуск и бустинг.",
+      "status": "in_progress"
+    },
+    {
+      "id": "data-science",
+      "title": "Data Science",
+      "summary": "Линейные модели и качество обучения с учителем.",
       "status": "in_progress"
     },
     {
@@ -46,6 +46,12 @@
       "id": "time-series",
       "title": "Временные ряды",
       "summary": "Ресемплирование, стационарность, лаги и прогноз.",
+      "status": "in_progress"
+    },
+    {
+      "id": "language-models",
+      "title": "Языковые модели",
+      "summary": "Токен (token), внимание (attention) и поиск по документам (RAG).",
       "status": "in_progress"
     }
   ]

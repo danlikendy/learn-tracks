@@ -17,6 +17,7 @@ const KEYS = {
   favorites: 'learn-tracks.favorites',
   sessions: 'learn-tracks.sessions',
   liveSession: 'learn-tracks.session-live',
+  lastTopic: 'learn-tracks.last-topic',
 }
 
 function readJson<T>(key: string, fallback: T): T {
@@ -74,6 +75,14 @@ export function loadProfile(): Profile {
 
 export function saveProfile(profile: Profile): void {
   localStorage.setItem(KEYS.profile, JSON.stringify(profile))
+}
+
+export function loadLastTopic(): string | null {
+  return localStorage.getItem(KEYS.lastTopic)
+}
+
+export function saveLastTopic(id: string): void {
+  localStorage.setItem(KEYS.lastTopic, id)
 }
 
 export function loadTheme(): Theme {
