@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
-type Option = { value: string; label: string; group?: string }
+type Option = { value: string; label: string; menu?: string; group?: string }
 
 export function Select({
   value,
@@ -57,7 +57,7 @@ export function Select({
                   setOpen(false)
                 }}
               >
-                {option.label}
+                {option.menu ?? option.label}
               </button>
             </li>
           ))}

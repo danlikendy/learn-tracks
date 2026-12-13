@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { TOPICS } from '../lib/content'
 import { ROADMAP } from '../lib/roadmap'
+import { loadLastTopic } from '../lib/storage'
 
 type Node = {
   id: string
@@ -278,6 +279,8 @@ export function KnowledgeGraph() {
     }
   }
 
+  const last = TOPICS.find((topic) => topic.id === loadLastTopic())
+
   const edges: { source: string; target: string }[] = []
   for (const id of visible) {
     const parent = parentOf(id)
@@ -386,6 +389,16 @@ export function KnowledgeGraph() {
           )
         })}
       </div>
+      {last ? (
+        <Link
+          to={`/learn?topic=${last.id}`}
+          className="absolute bottom-3 left-3 z-10 max-w-[16rem] rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-3"
+          onPointerDown={(event) => event.stopPropagation()}
+        >
+          <span className="text-xs text-[var(--muted)]">Продолжить</span>
+          <span className="mt-1 block font-serif text-sm leading-5">{last.title}</span>
+        </Link>
+      ) : null}
       <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
         <button
           type="button"

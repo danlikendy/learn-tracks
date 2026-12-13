@@ -91,6 +91,7 @@ html[data-theme="dark"] .select-control {
 .prose-note {
   max-width: min(46rem, 100%);
   min-width: 0;
+  font-size: 1.0625rem;
 }
 
 .prose-note h1,
@@ -140,6 +141,7 @@ html[data-theme="dark"] .select-control {
   max-width: 100%;
   min-width: 0;
   margin: 1rem 0;
+  overflow-x: auto;
 }
 
 .note-code .copy-btn {
@@ -185,6 +187,7 @@ html[data-theme="dark"] .select-control {
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   padding: 0.65rem 0.8rem;
+  background: var(--bg);
 }
 
 .toc-fold summary {
@@ -201,9 +204,9 @@ html[data-theme="dark"] .select-control {
 }
 
 .prose-note pre {
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: auto;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
   padding: 1rem 1.1rem 1rem;
   border-radius: 0.75rem;
   background: color-mix(in oklab, var(--fg) 6%, var(--bg));
@@ -212,8 +215,8 @@ html[data-theme="dark"] .select-control {
   font-size: 0.8rem;
   line-height: 1.55;
   margin: 0;
-  white-space: pre-wrap;
-  word-break: break-word;
+  white-space: pre;
+  overflow-x: auto;
 }
 
 .prose-note table {

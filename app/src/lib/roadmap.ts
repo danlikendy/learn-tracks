@@ -105,6 +105,14 @@ export const ROADMAP: RoadStage[] = [
   },
 ]
 
+export function topicNote(id: string): string | null {
+  for (const stage of ROADMAP) {
+    const topic = stage.topics.find((entry) => entry.id === id)
+    if (topic) return topic.note
+  }
+  return null
+}
+
 export function topicPlace(id: string): {
   index: number
   total: number

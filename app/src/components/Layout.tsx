@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { SessionTimer } from './SessionTimer'
 import { loadNotifications, loadTheme, saveTheme } from '../lib/storage'
@@ -22,6 +22,7 @@ function linkClass(isActive: boolean): string {
 }
 
 export function Layout() {
+  const headerRef = useRef<HTMLElement>(null)
   const [theme, setTheme] = useState<Theme>(() => loadTheme())
   const [unread, setUnread] = useState(
     () => loadNotifications().filter((n) => !n.read).length,
@@ -32,6 +33,18 @@ export function Layout() {
   }, [theme])
 
   useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+    const apply = () => {
+      document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`)
+    }
+    apply()
+    const observer = new ResizeObserver(apply)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     const sync = () =>
       setUnread(loadNotifications().filter((n) => !n.read).length)
     window.addEventListener('focus', sync)
@@ -40,7 +53,10 @@ export function Layout() {
 
   return (
     <div className="min-h-svh">
-      <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[var(--bg)]">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-20 border-b border-[var(--line)] bg-[var(--bg)]"
+      >
         <div className="mx-auto flex max-w-6xl min-w-0 items-center gap-4 px-4 py-3">
           <NavLink to="/" end className="shrink-0 font-serif text-lg tracking-tight">
             Learn Tracks

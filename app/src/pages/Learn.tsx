@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { MarkdownBody } from '../components/MarkdownBody'
 import { Select } from '../components/Select'
 import { TOPICS, getTopic, notesToc, type TocEntry, type Topic } from '../lib/content'
-import { ROADMAP, topicPlace } from '../lib/roadmap'
+import { ROADMAP, topicNote, topicPlace } from '../lib/roadmap'
 import { loadLastTopic, saveLastTopic } from '../lib/storage'
 
 export function Learn() {
@@ -35,7 +35,8 @@ export function Learn() {
   const options = ROADMAP.flatMap((stage) =>
     stage.topics.map((entry) => ({
       value: entry.id,
-      label: getTopic(entry.id).title,
+      label: entry.label,
+      menu: getTopic(entry.id).title,
       group: stage.title,
     })),
   )
@@ -48,12 +49,12 @@ export function Learn() {
         aria-hidden="true"
       />
       <section>
-        <p className="text-sm text-[var(--muted)]">
-          {place
-            ? `${place.stageTitle} · ${place.index + 1} из ${place.total}`
-            : topic.trackTitle}
-        </p>
-        <div className="mt-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-[var(--muted)]">
+            {place
+              ? `${place.stageTitle} · ${place.index + 1} из ${place.total}`
+              : topic.trackTitle}
+          </p>
           <Select
             value={topic.id}
             onChange={(id) => patch({ topic: id })}
@@ -63,6 +64,11 @@ export function Learn() {
         <h1 className="mt-4 font-serif text-3xl tracking-tight sm:text-4xl">
           {topic.title}
         </h1>
+        {topicNote(topic.id) ? (
+          <p className="mt-3 max-w-[46rem] text-base leading-7 text-[var(--muted)]">
+            {topicNote(topic.id)}
+          </p>
+        ) : null}
       </section>
       <NotesPanel topic={topic} onRead={setRead} />
       <TopicPager topic={topic} />
@@ -117,7 +123,13 @@ function TopicPager({ topic }: { topic: Topic }) {
   const prev = place.prevId ? getTopic(place.prevId) : null
   const next = place.nextId ? getTopic(place.nextId) : null
   return (
-    <nav className="grid gap-3 border-t border-[var(--line)] pt-6 sm:grid-cols-2">
+    <div className="flex flex-col gap-4 border-t border-[var(--line)] pt-6">
+      {topic.items.length > 0 ? (
+        <Link className="text-sm text-[var(--accent)]" to={`/cards?topic=${topic.id}`}>
+          Карточки этой темы
+        </Link>
+      ) : null}
+      <nav className="grid gap-3 sm:grid-cols-2">
       {prev ? (
         <Link
           className="rounded-xl border border-[var(--line)] px-4 py-3"
@@ -138,7 +150,8 @@ function TopicPager({ topic }: { topic: Topic }) {
           <span className="mt-1 block font-serif">{next.title}</span>
         </Link>
       ) : null}
-    </nav>
+      </nav>
+    </div>
   )
 }
 
@@ -154,7 +167,6 @@ function NotesPanel({
     () => notesToc(source).filter((entry) => entry.level === 2),
     [source],
   )
-  const tocKey = toc.map((entry) => entry.id).join('|')
   const [query, setQuery] = useState('')
   const [current, setCurrent] = useState<string | null>(null)
 
@@ -170,6 +182,17 @@ function NotesPanel({
       const max = doc.scrollHeight - doc.clientHeight
       onRead(max > 0 ? doc.scrollTop / max : 0)
       sessionStorage.setItem(`learn-tracks.scroll.${topic.id}`, String(doc.scrollTop))
+      const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+      const bar = window.matchMedia('(max-width: 1023px)').matches
+        ? (document.querySelector('aside')?.getBoundingClientRect().height ?? 0)
+        : 0
+      const line = headerBottom + bar + 12
+      let active: string | null = null
+      for (const entry of toc) {
+        const node = document.getElementById(entry.id)
+        if (node && node.getBoundingClientRect().top <= line) active = entry.id
+      }
+      setCurrent((prev) => (prev === active ? prev : active))
     }
     const hash = decodeURIComponent(window.location.hash.slice(1))
     const frame = window.requestAnimationFrame(() => {
@@ -185,25 +208,7 @@ function NotesPanel({
       window.cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
     }
-  }, [topic.id, source, onRead])
-
-  useEffect(() => {
-    const nodes = toc
-      .map((entry) => document.getElementById(entry.id))
-      .filter((node): node is HTMLElement => Boolean(node))
-    if (!nodes.length) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible[0]) setCurrent(visible[0].target.id)
-      },
-      { rootMargin: '-80px 0px -65% 0px', threshold: [0, 1] },
-    )
-    for (const node of nodes) observer.observe(node)
-    return () => observer.disconnect()
-  }, [toc, tocKey])
+  }, [topic.id, source, onRead, toc])
 
   useEffect(() => {
     if (!current) return
@@ -275,9 +280,11 @@ function NotesPanel({
 
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
-      <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start lg:overflow-hidden">
+      <aside className="sticky top-[var(--header-h,5.5rem)] z-[15] min-w-0 self-start bg-[var(--bg)] lg:top-24 lg:overflow-hidden">
         <details className="toc-fold lg:hidden">
-          <summary className="text-sm">Содержание</summary>
+          <summary className="truncate text-sm">
+            {toc.find((entry) => entry.id === current)?.title ?? 'Содержание'}
+          </summary>
           <div className="mt-3">{nav}</div>
         </details>
         <div className="hidden lg:block">
