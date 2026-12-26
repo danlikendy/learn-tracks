@@ -1,5 +1,7 @@
 # Learn Tracks
 
+[Интерактивный пример выбора порога классификации](https://danlikendy.github.io/learn-tracks/threshold.html)
+
 Открытый учебный репозиторий: конспекты уже пройденных тем и сайт для повторения. Первая специальность - Data Science.
 
 Сайт (не корень `github.io`, а проектный путь): [https://danlikendy.github.io/learn-tracks/](https://danlikendy.github.io/learn-tracks/)

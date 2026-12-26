@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does the classification threshold control? · Artem Tsygantsov</title><meta name="description" content="An interactive supplement to the supervised learning track. Use six fixed example scores to trace each error.">
+<style>
+:root{color-scheme:light dark;--bg:#faf9f5;--fg:#202421;--sub:#525d58;--rule:#cdd2ca;--ink:#096955;--wash:#eaf0e9}
+@media(prefers-color-scheme:dark){:root{--bg:#151917;--fg:#edf0e9;--sub:#b5c0b8;--rule:#414a45;--ink:#87dbc2;--wash:#222e29}}
+*{box-sizing:border-box}body{margin:auto;width:min(92%,780px);background:var(--bg);color:var(--fg);font:19px/1.6 Georgia,serif;padding:0 5px 60px}
+nav,footer,small,label,button,dt,output,summary{font:15px/1.45 system-ui,sans-serif}nav,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--rule)}
+a{color:var(--ink);text-underline-offset:4px}nav a{text-decoration:none}nav a:first-child{color:var(--fg);font-weight:650}
+header{margin-top:64px}small,dt{color:var(--sub)}header small{letter-spacing:.12em;text-transform:uppercase;font-size:12px}h1,h2{font-weight:400;line-height:1.09;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(40px,7vw,65px);margin:15px 0 20px}header p{font-size:22px;color:var(--sub)}h2{margin:46px 0 14px;font-size:33px}p{max-width:66ch}
+dl{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);padding:22px 0;gap:12px}dd{font-size:clamp(26px,5vw,42px);margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+form{background:var(--wash);padding:clamp(16px,4vw,30px);border-radius:6px}label{display:block;margin:0 0 14px}b{float:right}input{width:100%;accent-color:var(--ink);display:block;margin:8px 0}button{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:7px 14px;border-radius:4px;cursor:pointer}output{display:block;border-top:1px solid var(--rule);padding:16px 0;font-size:19px;font-weight:600;color:var(--ink)}footer{border-top:1px solid var(--rule);margin-top:42px}summary{cursor:pointer}code{font-size:.85em;overflow-wrap:anywhere}progress{width:100%;accent-color:var(--ink)}@media(max-width:490px){dt{font-size:12px}header{margin-top:34px}body{font-size:17px}}
+</style></head><body><nav><a href="https://tsygantsov.ru">Artem Tsygantsov</a><a href="https://tsygantsov.ru/research">Research</a><a href="https://github.com/danlikendy/learn-tracks">GitHub ↗</a></nav>
+<main><header><small>Applied machine learning · Linear models</small><h1>What does the classification threshold control?</h1><p>An interactive supplement to the supervised learning track. Use six fixed example scores to trace each error.</p></header>
+<dl><div><dt>Examples</dt><dd>6</dd></div><div><dt>Positive</dt><dd>3</dd></div><div><dt>Negative</dt><dd>3</dd></div></dl>
+<h2>Keep the model fixed</h2><p>Three positive examples have scores 0.90, 0.65 and 0.40. The negatives score 0.75, 0.35 and 0.10. Predict positive at or above the threshold. Raising the threshold may drop a true positive before it removes a false alarm.</p><p><a href="./">Return to Learn Tracks</a></p>
+<h2>Trace the decision</h2><p>Move the threshold across the six scores.</p>
+<form id="lab"><div id="inputs"></div><output aria-live="polite" id="result"></output><button type="reset">Reset inputs</button></form>
+<small>All calculations run in your browser. Inputs stay on this device.</small>
+<h2>What the result can tell us</h2><p>The scores are illustrative. In a real evaluation select a threshold on validation data before scoring the test set.</p>
+</main><footer><a href="https://github.com/danlikendy/learn-tracks/blob/main/README.md">Methods &amp; reproduction</a><a href="https://github.com/danlikendy/learn-tracks/tree/main/app/public">Page source</a></footer>
+<script>
+const fields=[["Threshold",0,1,0.5,0.01]];
+const form=document.querySelector('#lab');
+const inputs=fields.map(([name,min,max,value,step=1])=>{
+  const label=document.createElement('label'), input=document.createElement('input'), number=document.createElement('b');
+  Object.assign(input,{type:'range',min,max,step,defaultValue:value});
+  input.setAttribute('aria-label',name);
+  label.append(name,number,input);
+  document.querySelector('#inputs').append(label);
+  return input;
+});
+function render(){
+  const values=inputs.map(input=>{
+    input.previousElementSibling.textContent=input.value;
+    return Number(input.value);
+  });
+  document.querySelector('#result').textContent=calculate(values);
+}
+function calculate([t]){const a=[.9,.65,.4].filter(x=>x>=t).length,b=[.75,.35,.1].filter(x=>x>=t).length;return 'TP '+a+' · FP '+b+' · FN '+(3-a)+' · TN '+(3-b)+' · F1 '+(2*a/(a+b+3)).toFixed(3)}
+form.oninput=render;
+form.onreset=()=>requestAnimationFrame(render);
+render();
+</script></body></html> 
