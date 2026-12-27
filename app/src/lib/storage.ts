@@ -30,7 +30,16 @@ function readJson<T>(key: string, fallback: T): T {
 }
 
 export function loadProgress(): ProgressMap {
-  return readJson<ProgressMap>(KEYS.progress, {})
+  const raw = readJson<unknown>(KEYS.progress, {})
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  const valid: ProgressMap = Object.create(null)
+  for (const [id, value] of Object.entries(raw)) {
+    if (value && Number.isSafeInteger(value.count) && value.count > 0 &&
+        typeof value.lastAt === 'string' && Number.isFinite(Date.parse(value.lastAt))) {
+      valid[id] = value
+    }
+  }
+  return valid
 }
 
 export function saveProgress(map: ProgressMap): void {
@@ -40,6 +49,7 @@ export function saveProgress(map: ProgressMap): void {
 export function adjustCount(id: string, delta: number): ProgressMap {
   const map = loadProgress()
   const next = Math.max(0, (map[id]?.count ?? 0) + delta)
+  if (!Number.isSafeInteger(next)) return map
   if (next === 0) delete map[id]
   else map[id] = { count: next, lastAt: new Date().toISOString() }
   saveProgress(map)
